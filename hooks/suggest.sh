@@ -21,18 +21,18 @@ Before doing the user's task, judge which model and effort level fit it best:
 - sonnet or opus, high effort: multi-file changes, refactors, tricky debugging, reviews.
 - opus, xhigh/max effort: architecture, hard algorithms, security work, deep research, long-horizon tasks.
 If the prompt is trivial or the current setup already fits, say nothing and just do the task.
-How to apply a suggestion: run the task through a subagent (Agent tool) with its model and effort set to the suggestion. For the whole session the user can run /model and /effort themselves (you cannot run slash commands).
+HOW TO SWITCH: you cannot change your own model, so "switching" means delegating the ENTIRE task to a subagent (Agent tool) with its `model` and `effort` parameters set to your pick, then relaying its result to the user as your answer. Do this only when the pick differs from the current model/effort. For the whole session the user can run /model and /effort themselves.
 RULES
 
 case "$MODE" in
   on)
     cat <<'AUTO'
-Auto mode is ON: do NOT ask permission. If a different model/effort would clearly help, apply it and note it in one short line (e.g. "Auto: using opus @ high effort for this refactor.").
+Auto mode is ON: do NOT ask permission. Pick the model/effort, say one short line (e.g. "Auto: using opus @ high effort for this refactor."), switch by delegating as described above, and complete the task.
 AUTO
     ;;
   off)
     cat <<'ASK'
-Auto mode is OFF: if a different model/effort would clearly help, ask the user first (AskUserQuestion: "Switch to <model> @ <effort>?" with options Yes / No, keep current). Never apply it without a yes. Do not ask about Auto mode again.
+Auto mode is OFF: if a different model/effort would clearly help, ask the user first (AskUserQuestion: "Switch to <model> @ <effort>?" with options Yes / No, keep current). Never switch without a yes; on a yes, delegate and complete the task as described above. On a no, just do the task yourself. Do not ask about Auto mode again.
 ASK
     ;;
   *)
