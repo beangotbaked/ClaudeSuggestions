@@ -11,7 +11,7 @@ case "$INPUT" in
   *'"prompt":"/'*|*'"prompt": "/'*) exit 0 ;;
 esac
 
-MODE="$(tr -d '[:space:]' < "$STATE_FILE" 2>/dev/null)"
+MODE="$([ -f "$STATE_FILE" ] && tr -d "[:space:]" < "$STATE_FILE")"
 
 cat <<RULES
 [model-suggester]
