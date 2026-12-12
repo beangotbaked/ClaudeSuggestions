@@ -1,0 +1,8 @@
+{
+  "name": "model-suggester",
+  "version": "1.0.0",
+  "description": "Claude reads each prompt and suggests the best model and effort level for it. Ask-first by default, with an optional Auto mode (/suggestionauto).",
+  "author": { "name": "beangotbaked" },
+  "repository": "https://github.com/beangotbaked/ClaudeSuggestions",
+  "license": "MIT"
+}

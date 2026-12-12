@@ -1,0 +1,11 @@
+{
+  "name": "claudesuggestions",
+  "owner": { "name": "beangotbaked" },
+  "plugins": [
+    {
+      "name": "model-suggester",
+      "source": "./",
+      "description": "Suggests the right model and effort for each prompt. Ask-first, or Auto."
+    }
+  ]
+}
